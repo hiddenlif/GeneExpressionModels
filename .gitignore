@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+data/raw/*
+!data/raw/.gitkeep
+artifacts/
+reports/run-local/
+reports/run-docker/
+reports/repeat/
+.env
+.DS_Store

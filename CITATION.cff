@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the original GEO studies as well as this software when reusing the analysis."
+title: "Gene expression models"
+type: software
+authors:
+  - family-names: Shear
+    given-names: Kalif
+repository-code: "https://github.com/hiddenlif/GeneExpressionModels"
+license: MIT

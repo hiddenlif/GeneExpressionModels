@@ -1,0 +1,23 @@
+[
+  {
+    "filename": "GSE7390_series_matrix.txt.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7390/matrix/GSE7390_series_matrix.txt.gz",
+    "sha256": "950cde4ba15f919d11cd446657798600776b1f9c84db180ff8e7c1af727780cc",
+    "bytes": 24203878,
+    "purpose": "source expression and ER/hospital metadata"
+  },
+  {
+    "filename": "GSE3494-GPL96_series_matrix.txt.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE3nnn/GSE3494/matrix/GSE3494-GPL96_series_matrix.txt.gz",
+    "sha256": "2cbfc355e7bd4c9d3f0dfb7c1212ac98c473ca19ba505bde299b3e5a7442fcae",
+    "bytes": 44177342,
+    "purpose": "target expression and sample titles"
+  },
+  {
+    "filename": "GSE3494_record.soft",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE3494&targ=self&form=text&view=full",
+    "sha256": "c66d21d965e07055bfe0aa525bbc1b950f2f3fc2ab4aa21532e4409e7d52d196",
+    "bytes": 44788,
+    "purpose": "target clinical labels and sample-patient mapping"
+  }
+]

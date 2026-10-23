@@ -1,0 +1,31 @@
+name: Reproduce and validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit-and-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build locked, non-root analysis image
+        run: docker build -t transferlab:ci .
+      - name: Unit and adversarial-input checks
+        run: docker run --rm --network none transferlab:ci python -m pytest -q
+      - name: Reproduce public-data analysis
+        run: |
+          mkdir -p artifacts
+          docker run --name transferlab-run transferlab:ci
+          docker cp transferlab-run:/lab/artifacts/run artifacts/run
+          docker rm transferlab-run
+      - name: Verify generated evidence
+        run: docker run --rm --network none -v "$PWD/artifacts/run:/lab/check:ro" transferlab:ci python -m transferlab.verify check
+      - name: Retain findings and numerical evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: transferability-evidence
+          path: artifacts/run
+          retention-days: 30

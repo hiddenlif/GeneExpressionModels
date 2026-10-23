@@ -1,0 +1,15 @@
+services:
+  lab:
+    image: assay-transferability-lab:validated
+    build: .
+    volumes:
+      - geo-cache:/lab/data/raw
+      - analysis-results:/lab/artifacts
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  geo-cache:
+  analysis-results:

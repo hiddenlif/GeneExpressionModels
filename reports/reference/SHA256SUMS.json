@@ -1,0 +1,16 @@
+{
+  "FINDINGS.md": "4ca4d7788f67795b87fb2f997f1846d53d7ef414b104009bb7621779f18582e2",
+  "data_audit.json": "0deca799344c20f709d46b2309a7c9f0ae53ea34c572859b57f0a2847f6f1108",
+  "figures/calibration.png": "5d39a2e5d234853173c4fb256fb2a35431acebea8c7184d2f93c61734f37ba9c",
+  "figures/negative_control.png": "650a0a14e3a401db71fe4597771eb96ff8d273dd3815e11559abb2054b712cd4",
+  "figures/roc.png": "7a582a9f07dc8cd09a67cb9b0f1170e0e816d0287aa144f6948fd675a64353b5",
+  "figures/study_shift.png": "abedb85760ada176c628d30cb7c1e1b1f6714d58b7db389b176577c0a6388969",
+  "figures/transfer_failure.png": "c60be2ce5d49fdd292778b93fac290bacaa9a0be346aeca440b76682c77f61bd",
+  "fit_receipt.json": "834a33c10c3c4c22733a47792c2631142a8b6d2fdc42eda9c8b5fde4f722b4ec",
+  "pca_coordinates.csv": "91c26a24fd125dea75c4ab0701f3d1f168c915f7662550819b2172f87462d6ae",
+  "predictions.csv": "a9b8d5ea5c49214929fffd1b56a25374a826cfaf3d9fcec0ab01ebe22bd40319",
+  "results.json": "ab1229d0edd1bfd1261fe7ad6c05b7b3a4cd5d8834904eb537935510b384038c",
+  "selected_probes.tsv": "5ab712b06f18b11730cb62aba0a6a26a3dd07610f50b5bce2d5f81eb31d2cbbb",
+  "source_models.joblib": "ca8ced5403fb88a10584ffa8086e31db768fc3a932ecb0e5ddbf0597c9545e60",
+  "subgroups.csv": "d387ba17f392b7827bc8e1e8f7c300d1819a3620bfb9fb9567fcf5292149aa1c"
+}

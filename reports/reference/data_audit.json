@@ -1,0 +1,74 @@
+{
+  "source": {
+    "accession": "GSE7390",
+    "n": 198,
+    "probes": 22283,
+    "er_positive": 134,
+    "er_negative": 64,
+    "excluded": [],
+    "value_quantiles": [
+      -2.85839077,
+      1.91042111982,
+      7.742611666,
+      14.137773023799987,
+      16.9159279
+    ],
+    "specimen_sha256": "4f47ed867b798eac32c6ab6dbc92cf3361977e620be5fa420e9eaecd6485db25",
+    "feature_sha256": "4eaf5f529c6429e2045abce840cb303e72b48dbd867dc742ddae63fcc88201fb",
+    "unique_processing_statements": [
+      "MAS5 Bioconductor (target value of 600)."
+    ]
+  },
+  "target": {
+    "accession": "GSE3494",
+    "n": 247,
+    "probes": 22283,
+    "er_positive": 213,
+    "er_negative": 34,
+    "excluded": [
+      {
+        "sample": "GSM79132",
+        "reason": "Missing depositor ER label",
+        "raw_label": "ER?"
+      },
+      {
+        "sample": "GSM79215",
+        "reason": "Missing depositor ER label",
+        "raw_label": "ER?"
+      },
+      {
+        "sample": "GSM79236",
+        "reason": "Missing depositor ER label",
+        "raw_label": "ER?"
+      },
+      {
+        "sample": "GSM79317",
+        "reason": "Missing depositor ER label",
+        "raw_label": "ER?"
+      }
+    ],
+    "value_quantiles": [
+      -1.43683746319103,
+      2.3062722670602,
+      6.33823372375609,
+      10.2322690225241,
+      12.1017532004828
+    ],
+    "specimen_sha256": "88de40f29b84c4d1b235b75eda109ca4c6b249bff9dea449b05b00f8007bd10f",
+    "feature_sha256": "4eaf5f529c6429e2045abce840cb303e72b48dbd867dc742ddae63fcc88201fb",
+    "unique_processing_statements": [
+      "Affymetrix Microarray Suite Version 5.0"
+    ]
+  },
+  "profile_similarity": {
+    "metric": "Pearson correlation of within-specimen probe ranks (Spearman across probes)",
+    "maximum_cross_study": 0.9422693569614283,
+    "nearest_source": "GSM178040",
+    "nearest_target": "GSM79285",
+    "maximum_within_source": 0.9532461023995248,
+    "maximum_within_target": 0.9589621400301219,
+    "cross_study_flags": 0,
+    "threshold": 0.999,
+    "limitation": "A negative similarity screen does not establish patient identity or exclude all reused specimens."
+  }
+}

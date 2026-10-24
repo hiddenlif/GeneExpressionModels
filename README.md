@@ -1,4 +1,4 @@
-# Gene expression models
+# Gene Expression Models: Cross-Study ER Prediction
 
 A reproducible external-validation study of expression-based ER-status prediction across two public breast-tumor cohorts. The central question is whether a frozen model's **probabilities and decisions** transfer, rather than whether it retains a high AUROC.
 

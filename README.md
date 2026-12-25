@@ -4,6 +4,16 @@ A reproducible external-validation study of expression-based ER-status predictio
 
 [Read the findings](reports/reference/FINDINGS.md) · [Analysis contract](docs/DESIGN.md) · [Scientific decisions](docs/DECISIONS.md) · [Public data and attribution](data/README.md) · [Validation evidence](docs/VALIDATION.md)
 
+## High AUROC, zero positive predictions
+
+The deposited-scale model reached an external AUROC of 0.902, yet at the frozen 0.5 threshold it called 0 of 247 external specimens ER-positive. Its Brier score was 0.844, against 0.103 for the rank model (lower is better).
+
+![Two panels. Left: external AUROC, balanced accuracy and Brier score for the rank, deposited-scale and ESR1-only models. Right: predicted ER-positive probabilities against the frozen 0.5 threshold, with every deposited-scale prediction below it.](reports/reference/figures/transfer_failure.png)
+
+The paired external AUROC difference between the rank and ESR1-only models was −0.009 (rank minus ESR1). The 95% interval [−0.040, 0.023] includes zero, so the data do not establish a ranking.
+
+[Findings](reports/reference/FINDINGS.md) and [specimen-level predictions](reports/reference/predictions.csv). The 247 rows behind the 0 of 247 count have `cohort` = `external` and `model` = `deposited_logistic`.
+
 ## Experiment
 
 Develop on **GSE7390 / TRANSBIG**, hold out **GSE3494 / Uppsala** as an entire external study. Use 198 development and 247 labelled external specimens on the same 22,283-probe GPL96 platform. Four target records with uncertain ER labels are explicitly excluded. Labels come from the original GEO metadata and series-level clinical tables, joined by exact specimen/patient IDs.

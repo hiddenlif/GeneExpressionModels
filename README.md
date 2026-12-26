@@ -1,12 +1,28 @@
-# Gene Expression Models: Cross-Study ER Prediction
+<h1>
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/cover-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/cover-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/cover-dark.svg">
+  <img src="docs/repository/cover.svg" width="100%" alt="Gene Expression Models: Cross-Study ER Prediction. Schematic. Two offset plot frames, one with filled marks and one with open marks. The same diagonal boundary crosses both, joined by thin guides.">
+</picture>
+</h1>
 
-A reproducible external-validation study of expression-based ER-status prediction across two public breast-tumor cohorts. The central question is whether a frozen model's **probabilities and decisions** transfer, rather than whether it retains a high AUROC.
+<p align="center"><a href="reports/reference/FINDINGS.md"><b>Findings</b></a> · <a href="docs/DESIGN.md"><b>Design</b></a> · <a href="#reproduce-with-docker"><b>Run</b></a> · <a href="data/README.md"><b>Data</b></a></p>
 
-[Read the findings](reports/reference/FINDINGS.md) · [Analysis contract](docs/DESIGN.md) · [Scientific decisions](docs/DECISIONS.md) · [Public data and attribution](data/README.md) · [Validation evidence](docs/VALIDATION.md)
+**Does a prediction threshold transfer between studies?** Two public breast-tumor cohorts provide an external test of ER-status predictions.
+
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/guide-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/guide-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/guide-dark.svg">
+  <img src="docs/repository/guide.svg" width="100%" alt="External validation of the deposited-scale model. AUROC 0.902. At a threshold of 0.5, zero of 247 specimens were called ER-positive.">
+</picture>
+
+[Scientific decisions](docs/DECISIONS.md) · [Validation evidence](docs/VALIDATION.md)
 
 ## High AUROC, zero positive predictions
 
-The deposited-scale model reached an external AUROC of 0.902, yet at the frozen 0.5 threshold it called 0 of 247 external specimens ER-positive. Its Brier score was 0.844, against 0.103 for the rank model (lower is better).
+The deposited-scale model ranked specimens well but put every predicted probability below the frozen threshold. Its Brier score was 0.844. The rank model scored 0.103 on the same measure (lower is better).
 
 ![Two panels. Left: external AUROC, balanced accuracy and Brier score for the rank, deposited-scale and ESR1-only models. Right: predicted ER-positive probabilities against the frozen 0.5 threshold, with every deposited-scale prediction below it.](reports/reference/figures/transfer_failure.png)
 

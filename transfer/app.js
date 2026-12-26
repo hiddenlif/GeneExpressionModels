@@ -42,7 +42,7 @@
     ['balanced_accuracy', 'Balanced accuracy at 0.50', 'Above zero, the rank model is higher.']
   ];
 
-  const state = { model: 'deposited_logistic', cents: FROZEN, fit: false, keys: true, binsOpen: false };
+  const state = { model: 'rank_logistic', cents: FROZEN, fit: false, keys: true, binsOpen: false };
   let data = null;
   let slots = null;
   let lastWidth = 0;

@@ -11,10 +11,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -I scripts/check_second.py
       - name: Build locked, non-root analysis image
         run: docker build -t transferlab:ci .
-      - name: Unit and adversarial-input checks
-        run: docker run --rm --network none transferlab:ci python -m pytest -q
+      - name: Unit tests and offline second-cohort replay
+        run: |
+          docker run --rm --network none -v "$PWD:/lab:ro" transferlab:ci python -m pytest -q -p no:cacheprovider
+          docker run --rm --network none -v "$PWD:/lab:ro" transferlab:ci python -m extension verify
       - name: Reproduce public-data analysis
         run: |
           mkdir -p artifacts

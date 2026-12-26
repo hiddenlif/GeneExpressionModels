@@ -10,3 +10,5 @@ reports/run-docker/
 reports/repeat/
 .env
 .DS_Store
+
+.ruff_cache/

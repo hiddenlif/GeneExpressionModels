@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>One threshold, two cohorts · Gene Expression Models</title>
+<meta name="description" content="A retrospective teaching tool for comparing frozen ER-status classifiers across two breast-tumor cohorts.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem('transfer-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.setAttribute('data-theme', savedTheme);
+} catch (error) { /* Storage can be blocked for local files. The system theme applies. */ }
+</script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the figures</a>
+
+<header class="mast wrap">
+  <p class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><path d="M4.5 4.5H20v4M4.5 4.5V20h4M12 12h15.5v15.5H12z" stroke="currentColor" stroke-width="3"/><circle cx="19.75" cy="19.75" r="2.6" fill="currentColor"/></svg>
+    <span>Gene Expression Models</span>
+  </p>
+  <nav class="tools" aria-label="Page tools">
+    <a href="#guide">Reading guide</a>
+    <button type="button" id="theme">Dark mode</button>
+    <button type="button" id="print">Print</button>
+  </nav>
+</header>
+
+<div class="hero wrap">
+  <div>
+    <p class="kicker">Retrospective transfer study</p>
+    <h1>One threshold, two&nbsp;cohorts</h1>
+    <p class="deck">Classifiers fitted once on GSE7390 score two separate breast-tumor studies. Move the decision threshold to see how the same rule sorts the specimens in each.</p>
+    <p class="scope">A statistical teaching exercise on ER status as coded by the depositors. Unsuitable for clinical decisions or predictions about individuals.</p>
+  </div>
+  <figure class="schematic">
+    <svg viewBox="0 0 572 316" role="img" aria-labelledby="schematic-title">
+      <title id="schematic-title">Schematic. Two overlapping cohort frames, one with filled marks and one with open marks. A single horizontal threshold crosses both.</title>
+      <defs>
+        <pattern id="dot-a1" x="20" y="20" width="22" height="22" patternUnits="userSpaceOnUse"><circle class="s-a1" cx="11" cy="11" r="3.6"/></pattern>
+        <pattern id="dot-a2" x="20" y="20" width="22" height="22" patternUnits="userSpaceOnUse"><circle class="s-a2" cx="11" cy="11" r="3.6"/></pattern>
+        <pattern id="dot-b1" x="207" y="97" width="22" height="22" patternUnits="userSpaceOnUse"><circle class="s-b1" cx="11" cy="11" r="3.2"/></pattern>
+        <pattern id="dot-b2" x="207" y="97" width="22" height="22" patternUnits="userSpaceOnUse"><circle class="s-b2" cx="11" cy="11" r="3.2"/></pattern>
+      </defs>
+      <path class="s-guide" d="M20 20L207 97M350 20L537 97M20 218L207 295M350 218L537 295"/>
+      <rect class="s-frame-a" x="20" y="20" width="330" height="198"/>
+      <rect x="20" y="20" width="330" height="132" fill="url(#dot-a1)"/>
+      <rect x="20" y="152" width="330" height="66" fill="url(#dot-a2)"/>
+      <rect class="s-frame-b" x="207" y="97" width="330" height="198"/>
+      <rect class="s-frame-b2" x="211" y="101" width="322" height="190"/>
+      <rect x="207" y="97" width="330" height="44" fill="url(#dot-b1)"/>
+      <rect x="207" y="141" width="330" height="154" fill="url(#dot-b2)"/>
+      <path class="s-line" d="M6 146.5H566"/>
+      <text class="s-text" x="20" y="12">COHORT ONE</text>
+      <text class="s-text" x="537" y="311" text-anchor="end">COHORT TWO</text>    </svg>
+    <figcaption>Schematic. One threshold crosses both frames.</figcaption>
+  </figure>
+</div>
+
+<main id="main" class="wrap" tabindex="-1">
+  <noscript><div class="problem"><h2>JavaScript is off</h2><p>The figures are drawn in the browser from local files. Turn on JavaScript for this page and reload it.</p></div></noscript>
+
+  <section id="problem" class="problem" role="alert" hidden>
+    <h2 id="problem-title"></h2>
+    <p id="problem-text"></p>
+    <button type="button" id="reload">Reload the page</button>
+  </section>
+
+  <div id="content" hidden>
+    <ul id="notices" class="notices" aria-label="Data notices" hidden></ul>
+
+    <section class="bar" aria-label="Model and threshold">
+      <div class="bar-model">
+        <label for="model">Model</label>
+        <select id="model" autocomplete="off"></select>
+      </div>
+      <div class="bar-threshold">
+        <div class="bar-line">
+          <label for="threshold">Threshold</label>
+          <output id="threshold-value" for="threshold">0.50</output>
+          <span id="threshold-state" class="state">Frozen value</span>
+        </div>
+        <div class="slider-line">
+          <button type="button" id="less" class="step" aria-label="Lower the threshold by 0.01">−</button>
+          <div class="slider">
+            <input id="threshold" type="range" min="0" max="1" step="0.01" value="0.50" autocomplete="off" aria-describedby="threshold-help">
+            <div class="slider-scale" aria-hidden="true"><span>0</span><span>0.50</span><span>1</span></div>
+          </div>
+          <button type="button" id="more" class="step" aria-label="Raise the threshold by 0.01">+</button>
+          <button type="button" id="reset">Reset<span class="wide"> to 0.50</span></button>
+        </div>
+      </div>
+    </section>
+    <p id="threshold-help" class="help">A specimen is called ER-positive when its score is at or above the threshold. Values other than 0.50 are exploratory. Model coefficients stay fixed throughout.</p>
+    <p id="print-state" class="print-only"></p>
+    <p id="live" class="sr" role="status" aria-live="polite"></p>
+
+    <h2 class="part"><span>Part one</span> Explore the threshold</h2>
+
+    <section class="fig" aria-labelledby="h-dist">
+      <header>
+        <p class="fig-no">Figure 1</p>
+        <h3 id="h-dist">Where the scores fall</h3>
+        <p>Specimen counts in 20 equal score bins. ER-positive specimens rise above the axis and ER-negative specimens hang below it. Both cohorts share one count scale.</p>
+        <ul class="legend">
+          <li><i class="k m-tp"></i>ER+ called ER+</li>
+          <li><i class="k m-fn"></i>ER+ called ER−</li>
+          <li><i class="k m-fp"></i>ER− called ER+</li>
+          <li><i class="k m-tn"></i>ER− called ER−</li>
+        </ul>
+        <label class="check"><input type="checkbox" id="fit" autocomplete="off"> Fit each score axis to its cohort</label>
+      </header>
+      <div id="dist" class="pair"></div>
+      <p class="note" id="dist-note"></p>
+    </section>
+
+    <section class="fig" aria-labelledby="h-matrix">
+      <header>
+        <p class="fig-no">Figure 2</p>
+        <h3 id="h-matrix">What the threshold counts</h3>
+        <p>One mark is one specimen. Rows give the deposited ER code and columns give the call at the current threshold. The same threshold drives both matrices.</p>
+      </header>
+      <div id="matrix" class="pair"></div>
+      <details id="trace">
+        <summary>Check the counts against individual scores</summary>
+        <p class="help">Find each public accession behind a matrix cell. Calls use the full stored score, including equality at the threshold. Changing the controls above updates these rows.</p>
+        <div class="trace-controls">
+          <label>Cohort<select id="trace-cohort"></select></label>
+          <label>Matrix cell<select id="trace-outcome"></select></label>
+        </div>
+        <p id="trace-count" role="status"></p>
+        <div class="trace-window" tabindex="0" role="region" aria-label="Individual scores and retrospective calls">
+          <table>
+            <caption class="sr">Scores by public accession</caption>
+            <thead><tr><th scope="col">Accession</th><th scope="col">Score</th><th scope="col">Code</th><th scope="col">Call</th></tr></thead>
+            <tbody id="trace-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="fig" aria-labelledby="h-models">
+      <header>
+        <p class="fig-no">Figure 3</p>
+        <h3 id="h-models">Four models at the same threshold</h3>
+        <p>Sensitivity is the share of ER-positive specimens called positive. Specificity is the share of ER-negative specimens called negative. The selected model is marked.</p>
+        <ul class="legend">
+          <li><i class="k round m-tp"></i>Sensitivity</li>
+          <li><i class="k m-fp"></i>Specificity</li>
+        </ul>
+      </header>
+      <div id="models" class="pair"></div>
+    </section>
+
+    <h2 class="part"><span>Part two</span> Read the frozen results</h2>
+    <p class="help">These results are read from the saved analysis. The slider leaves them unchanged. Figure 4 and Table 1 follow the selected model.</p>
+
+    <section class="fig" aria-labelledby="h-cal">
+      <header>
+        <p class="fig-no">Figure 4</p>
+        <h3 id="h-cal">Scores against observed frequency</h3>
+        <p>Five fixed bins. Each circle sits at the mean score and the observed ER-positive fraction for its bin, with area in proportion to the specimen count. On the diagonal the two agree.</p>
+      </header>
+      <div id="calibration" class="pair"></div>
+    </section>
+
+    <section class="fig" aria-labelledby="h-metrics">
+      <header>
+        <p class="fig-no">Table 1</p>
+        <h3 id="h-metrics">Frozen estimates and intervals</h3>
+        <p>Each cell gives the estimate with its 95% percentile interval. The intervals describe resampling of specimens within a study. They hold the fitted model and the study itself fixed.</p>
+      </header>
+      <div class="table-frame"><table class="metrics" id="metrics"></table></div>
+      <p class="note" id="metrics-note"></p>
+    </section>
+
+    <section class="fig" aria-labelledby="h-pairs">
+      <header>
+        <p class="fig-no">Figure 5</p>
+        <h3 id="h-pairs">Rank model minus each comparator</h3>
+        <p>Paired differences on the same specimens with 95% percentile intervals. The vertical rule marks zero difference. All three comparators appear regardless of the selected model.</p>
+      </header>
+      <div id="pairs" class="quad"></div>
+      <p class="note" id="pairs-note"></p>
+    </section>
+  </div>
+
+  <section id="guide" class="guide" aria-labelledby="h-guide">
+    <h2 id="h-guide" tabindex="-1">Reading guide</h2>
+    <div class="guide-grid">
+      <div>
+        <h3>A short path</h3>
+        <ol>
+          <li>Start with the deposited-scale model at 0.50. Compare the called counts in Figure 2 with the AUROC in Table 1.</li>
+          <li>Turn on the fitted axis in Figure 1 to see where the two classes sit within each cohort's observed range.</li>
+          <li>Switch to the rank model at the same threshold and compare the two cohorts again.</li>
+          <li>Return the threshold to 0.50 before quoting a count.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>The four models</h3>
+        <dl>
+          <dt>Within-sample rank + logistic</dt><dd>Uses the rank of each probe inside its own specimen.</dd>
+          <dt>Deposited scale + logistic</dt><dd>Uses the expression values as the depositors released them.</dd>
+          <dt>ESR1-only logistic</dt><dd>Uses the single ESR1 probe 205225_at.</dd>
+          <dt>Source-prevalence baseline</dt><dd>Gives every specimen the ER-positive fraction of the fitting cohort.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>The measures</h3>
+        <dl>
+          <dt>AUROC</dt><dd>The share of positive and negative pairs ranked correctly, with half credit for ties. It ignores the threshold.</dd>
+          <dt>Brier score</dt><dd>The mean squared distance between score and coded status. Lower is better.</dd>
+          <dt>Calibration gap</dt><dd>The mean score minus the observed ER-positive prevalence. Below zero means the scores run low on average.</dd>
+          <dt>Balanced accuracy</dt><dd>The average of sensitivity and specificity. Each class carries equal weight.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>What the intervals cover</h3>
+        <p>Specimens were resampled with replacement within each study, sharing every draw across the four models. The choice of studies, model fitting, unknown links between specimens and the number of comparisons lie outside the intervals.</p>
+        <p>The main findings report resamples within ER class. Its GSE3494 intervals can therefore differ from the ones here.</p>
+        <p>Trying thresholds on these cohorts describes these cohorts. A threshold chosen this way would need testing on new data.</p>
+      </div>
+      <div class="keys">
+        <h3>Keyboard</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row"><kbd>[</kbd> <kbd>]</kbd></th><td>Threshold down or up by 0.01</td></tr>
+            <tr><th scope="row"><kbd>{</kbd> <kbd>}</kbd></th><td>Threshold down or up by 0.10</td></tr>
+            <tr><th scope="row"><kbd>R</kbd></th><td>Threshold back to 0.50</td></tr>
+            <tr><th scope="row"><kbd>1</kbd> to <kbd>4</kbd></th><td>Rank, deposited, ESR1, prevalence</td></tr>
+            <tr><th scope="row"><kbd>F</kbd></th><td>Fitted score axis on or off</td></tr>
+            <tr><th scope="row"><kbd>T</kbd></th><td>Light or dark theme</td></tr>
+            <tr><th scope="row"><kbd>?</kbd></th><td>Go to this guide</td></tr>
+          </tbody>
+        </table>
+        <label class="check"><input type="checkbox" id="shortcuts" checked autocomplete="off"> Single-key shortcuts</label>
+        <p>With the slider focused, the arrow keys move it by 0.01. Home and End reach 0 and 1.</p>
+      </div>
+      <div>
+        <h3>The data</h3>
+        <p>Scores and ER codes come from the local file <code>data.js</code>. Public accessions: GSE7390 for fitting, GSE3494 and GSE2034 for external scoring. ER reference methods may differ between studies.</p>
+        <p>The page works offline and shows cohort summaries only. The theme choice is the one setting it stores on this device.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

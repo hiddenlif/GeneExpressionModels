@@ -1,0 +1,30 @@
+[
+  {
+    "filename": "GSE7390_series_matrix.txt.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7390/matrix/GSE7390_series_matrix.txt.gz",
+    "sha256": "950cde4ba15f919d11cd446657798600776b1f9c84db180ff8e7c1af727780cc",
+    "bytes": 24203878,
+    "purpose": "source expression and ER/hospital metadata"
+  },
+  {
+    "filename": "GSE3494-GPL96_series_matrix.txt.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE3nnn/GSE3494/matrix/GSE3494-GPL96_series_matrix.txt.gz",
+    "sha256": "2cbfc355e7bd4c9d3f0dfb7c1212ac98c473ca19ba505bde299b3e5a7442fcae",
+    "bytes": 44177342,
+    "purpose": "target expression and sample titles"
+  },
+  {
+    "filename": "GSE2034_series_matrix.txt.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE2nnn/GSE2034/matrix/GSE2034_series_matrix.txt.gz",
+    "sha256": "f6a99c62f0a291858f14806ad7b5faf1da159f88630d11cfe994815ff3bf9ea3",
+    "bytes": 14344700,
+    "purpose": "second external deposited matrix and platform annotation"
+  },
+  {
+    "filename": "GSE2034.soft",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2034&targ=self&form=text&view=full",
+    "sha256": "379f16c873e8781f194ccd0b0165f5456b7f855acefd0ee09af5c9b673137127",
+    "bytes": 37570719,
+    "purpose": "second external ER Status keyed by accession and PID"
+  }
+]

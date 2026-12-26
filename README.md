@@ -7,9 +7,23 @@
 </picture>
 </h1>
 
+## Can a model rank samples well and still underestimate the positive fraction?
+
+In a second external study, the frozen rank model reached **0.912 AUROC** on 286 specimens. Its mean score was 65.3%. The deposited positive fraction was 73.1%. At 0.50 it missed 30 of 209 positives. These are retrospective research results.
+
+**[Read the paper](PAPER.pdf)** · [Text version](PAPER.md) · [Reader files](transfer/index.html) · [Changes](CHANGELOG.md)
+
+**Try it offline.** Extract the full ZIP and open `transfer/index.html` in a browser. Change the threshold to see which counts move. Reset to 0.50 for the planned comparison. The two external cohorts stay separate.
+
+**Verify the result.** From the extracted folder, run `python -I scripts/check_second.py`.
+
+[Study plan](docs/second-external.md) · [Reproduction](docs/second-external-reproduction.md) · [Source record](data/second-external.json)
+
+## Original training and first external study
+
 <p align="center"><a href="reports/reference/FINDINGS.md"><b>Findings</b></a> · <a href="docs/DESIGN.md"><b>Design</b></a> · <a href="#reproduce-with-docker"><b>Run</b></a> · <a href="data/README.md"><b>Data</b></a></p>
 
-**Does a prediction threshold transfer between studies?** Two public breast-tumor cohorts provide an external test of ER-status predictions.
+**Does a prediction threshold transfer between studies?** The first analysis used GSE7390 for training and GSE3494 for external evaluation.
 
 <picture>
   <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/guide-phone-dark.svg">

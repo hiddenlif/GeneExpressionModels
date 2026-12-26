@@ -1,0 +1,105 @@
+{
+  "inputs": [
+    {
+      "filename": "GSE7390_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7390/matrix/GSE7390_series_matrix.txt.gz",
+      "sha256": "950cde4ba15f919d11cd446657798600776b1f9c84db180ff8e7c1af727780cc",
+      "bytes": 24203878,
+      "purpose": "source expression and ER/hospital metadata"
+    },
+    {
+      "filename": "GSE3494-GPL96_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE3nnn/GSE3494/matrix/GSE3494-GPL96_series_matrix.txt.gz",
+      "sha256": "2cbfc355e7bd4c9d3f0dfb7c1212ac98c473ca19ba505bde299b3e5a7442fcae",
+      "bytes": 44177342,
+      "purpose": "target expression and sample titles"
+    },
+    {
+      "filename": "GSE2034_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE2nnn/GSE2034/matrix/GSE2034_series_matrix.txt.gz",
+      "sha256": "f6a99c62f0a291858f14806ad7b5faf1da159f88630d11cfe994815ff3bf9ea3",
+      "bytes": 14344700,
+      "purpose": "second external deposited matrix and platform annotation"
+    },
+    {
+      "filename": "GSE2034.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2034&targ=self&form=text&view=full",
+      "sha256": "379f16c873e8781f194ccd0b0165f5456b7f855acefd0ee09af5c9b673137127",
+      "bytes": 37570719,
+      "purpose": "second external ER Status keyed by accession and PID"
+    }
+  ],
+  "similarity": {
+    "source_vs_new": {
+      "metric": "Pearson correlation of within-specimen probe ranks (Spearman across probes)",
+      "maximum_cross_study": 0.9291508547627051,
+      "nearest_source": "GSM177976",
+      "nearest_target": "GSM36993",
+      "maximum_within_source": 0.9532461023995245,
+      "maximum_within_target": 0.9469744922799478,
+      "cross_study_flags": 0,
+      "threshold": 0.999,
+      "limitation": "A negative similarity screen does not establish patient identity or exclude all reused specimens."
+    },
+    "previous_vs_new": {
+      "metric": "Pearson correlation of within-specimen probe ranks (Spearman across probes)",
+      "maximum_cross_study": 0.9397193810183812,
+      "nearest_source": "GSM79210",
+      "nearest_target": "GSM36869",
+      "maximum_within_source": 0.9589621400301219,
+      "maximum_within_target": 0.9469744922799478,
+      "cross_study_flags": 0,
+      "threshold": 0.999,
+      "limitation": "A negative similarity screen does not establish patient identity or exclude all reused specimens."
+    },
+    "source_vs_previous": {
+      "metric": "Pearson correlation of within-specimen probe ranks (Spearman across probes)",
+      "maximum_cross_study": 0.9422693569614282,
+      "nearest_source": "GSM178040",
+      "nearest_target": "GSM79285",
+      "maximum_within_source": 0.9532461023995245,
+      "maximum_within_target": 0.9589621400301219,
+      "cross_study_flags": 0,
+      "threshold": 0.999,
+      "limitation": "A negative similarity screen does not establish patient identity or exclude all reused specimens."
+    }
+  },
+  "replay_max_absolute_error": {
+    "source_oof/rank_logistic": 4.718447854656915e-15,
+    "external/rank_logistic": 4.884981308350689e-15,
+    "source_oof/deposited_logistic": 1.5765166949677223e-14,
+    "external/deposited_logistic": 4.9932280532516415e-14,
+    "source_oof/esr1_logistic": 2.220446049250313e-16,
+    "external/esr1_logistic": 2.220446049250313e-16,
+    "source_oof/source_prevalence": 0.0,
+    "external/source_prevalence": 0.0
+  },
+  "protocol_sha256": "b769902b52ff892648ca5a64b35dd76fa2c75b5d55e70ec1768655aa9f1d5ec6",
+  "analysis_plan_sha256": "14513b0294848d1281bd4c32b996ab791609125a291149a77070facd53ddeee2",
+  "reference_sha256": "a9b8d5ea5c49214929fffd1b56a25374a826cfaf3d9fcec0ab01ebe22bd40319",
+  "probe_count": 22283,
+  "source_n": 198,
+  "historical_screen_n": 251,
+  "second_n": 286,
+  "positive": 209,
+  "negative": 77,
+  "excluded": [],
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.3.3",
+    "pandas": "2.3.2",
+    "scipy": "1.16.2",
+    "sklearn": "1.7.2"
+  },
+  "seeds": {
+    "GSE2034": 1729,
+    "GSE3494": 1730
+  },
+  "replicates": 2000,
+  "code": {
+    "__init__.py": "8515b4169e5d6fcf6c381e3db0f6564376604ad4588b04798695de21de0216b3",
+    "__main__.py": "56cae30f17e58346168b981bc4b80c39549ade118010eedb6e814e93235a535c",
+    "replay.py": "cd826253a0538a7cbcea7864fa19b32cd45c241709a492b1e4966e491c7aa099",
+    "statistics.py": "3de6d3277db35f742365cf181cfe5a0b49d14c8ee5e46a4697454034bed88fb7"
+  }
+}

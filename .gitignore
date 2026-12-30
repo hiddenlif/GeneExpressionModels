@@ -12,3 +12,11 @@ reports/repeat/
 .DS_Store
 
 .ruff_cache/
+
+# Live GitHub Pages report
+!docs/
+!docs/index.html
+!docs/figures/
+!docs/figures/*
+!scripts/
+!scripts/build_site.py

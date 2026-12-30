@@ -158,6 +158,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="slider-grid" id="thr-stats"></div>
+      <div id="thr-svg-wrap" style="margin-top:1.1rem; overflow-x:auto;"></div>
+      <div class="mono" style="color:var(--muted); font-size:0.74rem; margin-top:0.45rem;">Green bars: observed ER+ tumors (n = 209). Rust bars: observed ER- tumors (n = 77). Dashed line moves with the cutoff slider.</div>
     </div>
   </section>
 
@@ -233,6 +235,37 @@ function renderThreshold(t) {
     <div class="stat-box"><div class="mono" style="font-size:0.7rem; color:var(--muted);">ER- CORRECT / FLAGGED</div><div class="mono" style="font-size:1.15rem; font-weight:600; margin-top:0.2rem;">${tn} TN / <span style="color:var(--rust);">${fp} FP</span></div><div class="mono" style="font-size:0.74rem; color:var(--muted);">Specificity ${(spec*100).toFixed(1)}%</div></div>
     <div class="stat-box"><div class="mono" style="font-size:0.7rem; color:var(--muted);">BALANCED ACCURACY</div><div class="mono" style="font-size:1.15rem; font-weight:600; color:var(--primary); margin-top:0.2rem;">${(bal*100).toFixed(1)}%</div><div class="mono" style="font-size:0.74rem; color:var(--muted);">Average of sens. &amp; spec.</div></div>
     <div class="stat-box"><div class="mono" style="font-size:0.7rem; color:var(--muted);">TOTAL ERRORS (N = 286)</div><div class="mono" style="font-size:1.15rem; font-weight:600; margin-top:0.2rem;">${fn + fp} / 286</div><div class="mono" style="font-size:0.74rem; color:var(--muted);">${(100*(fn+fp)/286).toFixed(1)}% error rate</div></div>
+  `;
+
+  // Live 20-bin SVG histogram of GSE2034 probabilities with moving threshold line
+  const bins = Array.from({ length: 20 }, () => ({ pos: 0, neg: 0 }));
+  for (const r of GSE2034) {
+    const b = Math.min(19, Math.max(0, Math.floor(r.p * 20)));
+    if (r.y === 1) bins[b].pos++; else bins[b].neg++;
+  }
+  const maxB = Math.max(...bins.map(b => b.pos + b.neg), 1);
+  const W = 860, H = 200, padL = 38, padR = 16, padT = 18, padB = 28;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const bw = plotW / 20;
+  const thrX = padL + t * plotW;
+  const bars = bins.map((b, i) => {
+    const x = padL + i * bw + 3;
+    const hPos = (b.pos / maxB) * plotH;
+    const hNeg = (b.neg / maxB) * plotH;
+    const yPos = padT + plotH - hPos;
+    const yNeg = yPos - hNeg;
+    return `<rect x="${x.toFixed(1)}" y="${yPos.toFixed(1)}" width="${(bw-6).toFixed(1)}" height="${hPos.toFixed(1)}" fill="#145D50" opacity="0.88"/>
+            <rect x="${x.toFixed(1)}" y="${yNeg.toFixed(1)}" width="${(bw-6).toFixed(1)}" height="${hNeg.toFixed(1)}" fill="#934229" opacity="0.82"/>`;
+  }).join("");
+  document.getElementById("thr-svg-wrap").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:560px; height:auto; background:#FFFDF8; border:1px solid #D6CFC0;">
+      ${bars}
+      <line x1="${thrX.toFixed(1)}" y1="${padT-4}" x2="${thrX.toFixed(1)}" y2="${padT+plotH}" stroke="#A13329" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="${Math.min(W-105, thrX+5).toFixed(1)}" y="${padT+10}" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#A13329">Cutoff ${t.toFixed(2)}</text>
+      <text x="${padL}" y="${H-8}" font-family="IBM Plex Mono" font-size="10" fill="#586157">0.00</text>
+      <text x="${(padL+plotW*0.5-12).toFixed(1)}" y="${H-8}" font-family="IBM Plex Mono" font-size="10" fill="#586157">0.50</text>
+      <text x="${(padL+plotW-24).toFixed(1)}" y="${H-8}" font-family="IBM Plex Mono" font-size="10" fill="#586157">1.00</text>
+    </svg>
   `;
 }
 
